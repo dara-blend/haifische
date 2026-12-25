@@ -1,0 +1,392 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haifische · 2026/27</title><style>
+*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#233247;font:16px system-ui,sans-serif}header,main{max-width:1100px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:26px;margin:0}small{color:#596a7d}nav{display:flex;gap:6px;overflow:auto;position:sticky;top:0;background:#ffffff;padding:10px 0;z-index:3}button,input,select{font:inherit;border:1px solid #d7e0e9;border-radius:10px;padding:12px;background:white;color:inherit}button{cursor:pointer}button.active,.primary{background:#256fbd;color:white;border-color:#256fbd}section,.tile{background:white;border:1px solid #e1e7ee;border-radius:16px;padding:18px;margin:12px 0}h2{font-size:20px;margin:0 0 15px}h3{margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tile{margin:0}.big{font-size:30px;font-weight:700}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.line strong{flex:1}.scroll{overflow:auto;max-height:65vh}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e5eaf0;text-align:center;white-space:nowrap}th{position:sticky;top:0;background:white;z-index:1}td:first-child,th:first-child{position:sticky;left:0;background:white;text-align:left;z-index:2}.mark{min-width:48px;min-height:44px;background:#e8edf0;border:0;font-weight:bold}.s1{background:#d4f5e4;color:#087343}.s2{background:#ffe0e0;color:#b72b38}.muted{color:#596a7d}.warn{color:#9a5c00}input,select{max-width:100%}footer{padding:20px;text-align:center;color:#596a7d;font-size:12px}@media print{nav,header button,.noPrint,footer{display:none!important}body{background:white}.scroll{overflow:visible;max-height:none}section{border:0}td,th{position:static!important}button{padding:3px;min-width:0!important;min-height:0!important}table{font-size:9px}} .sync-locked{opacity:.65;pointer-events:none}#retry,#draft{font-size:12px;padding:7px;margin-top:5px}[hidden]{display:none!important}
+:root{--accent:#256fbd;--sky:#e5f2ff;--ink:#233247;--muted:#596a7d;--line:#e1e7ee}
+button.active{background:#e2f0ff;color:#18538e;border-color:#badbff;font-weight:650}
+.primary{background:#256fbd;border-color:#256fbd;color:white;font-weight:650}
+.primary:hover{background:#1b5b9e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a9d2ff;outline-offset:2px}
+.overview-stack{display:flex;flex-direction:column;gap:14px}
+.overview-stack section{margin:0}
+.child-count{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.child-count h2{margin:0;font-size:18px}
+.child-count .big{font-size:36px;font-variant-numeric:tabular-nums}
+.next-training{background:#e6f2ff;border:1px solid #b9dafe;padding:22px}
+.next-training h2{color:#23598c;margin:0 0 8px;font-size:15px;font-weight:650}
+.next-training .training-date{font-size:clamp(20px,4vw,25px);font-weight:750;margin:0 0 15px;line-height:1.28}
+.next-training .primary{padding:14px 18px}
+.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metrics-grid .tile,.weekday-grid .tile{background:#f8fbff;border-color:#e3edf8;padding:15px;min-width:0}
+.metrics-grid small,.weekday-grid small{display:block;font-size:14px;line-height:1.3}
+.metrics-grid .big,.weekday-grid .big{font-variant-numeric:tabular-nums;margin-top:8px}
+.metric-explainer{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.weekday-heading{font-size:16px;margin:20px 0 10px}
+.weekday-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chart-subtitle{margin:-6px 0 14px;font-size:14px;color:var(--muted)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 14px;color:var(--muted);font-size:13px}
+.legend-item{display:flex;align-items:center;gap:6px}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mon{background:#81b9ed}.fri{background:#286bb2}
+.chart-scale{display:grid;grid-template-columns:repeat(3,1fr);margin:0 45px 8px 72px;font-size:11px;color:var(--muted)}
+.chart-scale span:nth-child(2){text-align:center}.chart-scale span:last-child{text-align:right}
+.chart-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
+.chart-month{font-size:12px;color:var(--muted);font-weight:650}
+.chart-bars{display:grid;gap:4px}
+.chart-bar{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:5px;align-items:center;font-size:12px}
+.chart-track{height:11px;background:#edf2f7;border-radius:3px;overflow:hidden}
+.chart-fill{height:100%;border-radius:3px;min-width:0}
+.chart-value{text-align:right;font-variant-numeric:tabular-nums;color:#233247}
+.off-option{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}
+.off-option strong{font-size:15px;flex:1}
+.off-state{font-size:12px;color:#23598c;display:block;margin-top:3px;font-weight:normal}
+.off-option select{font-size:14px;padding:10px;max-width:100%}
+.off-add{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.off-add h3{font-size:16px}
+.off-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.off-fields label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:13px}
+.off-fields input{font-size:16px;color:var(--ink);height:46px}
+@media(max-width:600px){
+ header,main{padding:14px}header{gap:10px}header small{font-size:11px}
+ .overview-stack{gap:11px}.overview-stack section{padding:16px}
+ .metrics-grid{grid-template-columns:1fr;gap:8px}
+ .metrics-grid .tile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px}
+ .metrics-grid .big{margin:0;font-size:25px;white-space:nowrap}
+ .weekday-grid .tile{padding:12px}.weekday-grid .big{font-size:25px}
+ .next-training .primary{width:100%}.off-option select{width:100%}
+ .off-fields label{width:100%}.off-fields button{width:100%}.off-fields input{width:100%}
+}
+
+.year-control{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.year-control label{font-size:13px;font-weight:650;color:#596a7d}
+.year-control select{font-size:14px;padding:7px 10px;border-color:#badbff;background:#f0f7ff;color:#18538e;font-weight:650}
+.year-control small{flex-basis:100%;font-size:12px}
+.plan-intro .grid .tile{background:#f8fbff}
+.plan-month h2{color:#23598c;margin-bottom:8px;font-size:18px}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e5eaf0}
+.plan-row:last-child{border-bottom:0}
+.plan-row strong{font-size:15px}
+.plan-row select{min-width:190px;max-width:52%;padding:10px}
+.plan-next{display:block;color:#256fbd;font-weight:650;margin-top:4px}
+.plan-filters button{font-size:14px;padding:10px}
+@media(max-width:600px){.plan-row{gap:7px}.plan-row select{min-width:0;width:52%;font-size:14px}.plan-row strong{font-size:13px}.year-control small{font-size:11px}}
+
+/* Date status uses colored backgrounds independent of attendance marks. */
+:root{--past-date:#cadcf0;--today-date:#8ebff5;--today-accent:#2168b5;--future-date:#fff}
+.date-past{background:var(--past-date)!important}
+.date-today{background:var(--today-date)!important;color:#173b63}
+.date-future{background:var(--future-date)!important}
+.date-legend{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;font-size:12px;color:#42566c;margin:12px 0}
+.date-legend span{display:inline-flex;align-items:center;gap:6px}
+.date-legend i{width:13px;height:13px;border:1px solid #879eb7;border-radius:3px;display:inline-block}
+.plan-row{padding:10px 12px;border-radius:8px;margin:6px 0;border:1px solid #e1e7ee;scroll-margin-top:74px}
+.plan-row.date-today{border-color:var(--today-accent);box-shadow:inset 4px 0 var(--today-accent)}
+.plan-row.date-today .plan-next{color:#174a80;font-weight:750}
+.attendance-day{padding:12px;border:1px solid #d5e0e6;border-radius:12px}
+.attendance-day.date-today{border:2px solid var(--today-accent)}
+.attendance-day .line{margin:8px 0}.day-state{font-size:13px;font-weight:700;color:#244a73}
+.attendance-table th.date-today{border-top:4px solid var(--today-accent)}
+.attendance-table .table-today{display:block;color:#173b63;font-size:11px;font-weight:750}
+.attendance-table td.date-today{border-left:1px solid #6b9fda;border-right:1px solid #6b9fda}
+.off-option.date-today{border-color:var(--today-accent)}
+@media(max-width:600px){.attendance-day{padding:8px}.attendance-day select[aria-label="Trainingstag"]{flex:1;min-width:0;font-size:14px;padding:10px 6px}.plan-row{padding:9px 8px}.date-legend{gap:7px 12px}}
+@media print{.date-past,.date-today,.date-legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Weekly side-by-side calendar and locked non-training dates. */
+:root{--closed-date:#e7e9ed;--closed-text:#52606f}
+.date-closed{background:var(--closed-date)!important;color:var(--closed-text)!important}
+.date-legend i.date-closed{border-color:#a5afb9}
+.week-plan{padding:14px}
+.week-grid{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.week-head{padding:8px 0 12px;color:#23598c;text-align:center;border-bottom:1px solid #d5e0e6;margin-bottom:8px}
+.week-row{margin-bottom:8px}
+.week-num{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;color:#42566c;border-radius:8px;background:#f3f6f9;padding:4px}
+.week-day{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-width:0;min-height:84px;border:1px solid #d5e0e6;border-radius:8px;padding:10px;scroll-margin-top:74px}
+.week-day select{width:100%;min-width:0;padding:9px;font-size:14px;margin-top:auto}
+.week-date{font-size:15px;font-variant-numeric:tabular-nums}
+.week-closed-label{font-size:13px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.week-off-label{font-size:11px;color:#52606f}
+.week-today-label{font-size:12px;font-weight:750;color:#215b94}
+.week-day.calendar-today,.attendance-day.calendar-today{border:2px solid #2168b5}
+.attendance-table th.calendar-today{border-top:4px solid #2168b5}
+.week-outside{margin:auto;color:#7a8490}
+.closed-cell{display:inline-block;color:#697583;font-size:15px;min-width:24px;text-align:center}
+.table-closed-label{display:block;font-size:11px;line-height:1.2;font-weight:600;white-space:normal;max-width:100px;margin:3px auto 0}
+.attendance-table th.date-closed{min-width:90px}
+.closed-notice{margin:12px 0;background:#f4f5f7;border:1px solid #c9cfd6;border-radius:8px;padding:12px;line-height:1.4;color:#344054}
+.closed-notice p{margin:5px 0 0;font-size:13px}
+@media(max-width:600px){.week-plan{padding:8px}.week-grid{grid-template-columns:38px minmax(0,1fr) minmax(0,1fr);gap:5px}.week-num{font-size:11px;padding:3px}.week-day{padding:7px;gap:5px}.week-date{font-size:12px}.week-head{font-size:13px}.week-day select{font-size:12px;padding:7px 3px}.week-closed-label{font-size:12px}}
+@media print{.date-closed{-webkit-print-color-adjust:exact;print-color-adjust:exact}.week-row{break-inside:avoid}.week-day{min-height:55px}}
+
+/* A navigation action, not an additional tab: positioned right of the legend. */
+.date-action-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:8px 0 12px}
+.date-action-bar .date-legend{margin:0;flex:0 1 auto}
+.jump-action{margin-left:auto;background:#e6f2ff;color:#18538e;border-color:#badbff;font-weight:650;font-size:14px;white-space:nowrap;padding:9px 13px;border-radius:9px}
+.jump-action:hover{background:#d1e8ff;border-color:#8ebff5}
+@media(max-width:600px){.date-action-bar{gap:9px;margin:12px 0}.date-action-bar .date-legend{flex-basis:100%}.jump-action{margin-left:auto;font-size:13px;padding:8px 10px}}
+</style></head><body><header><div><h1>🦈 Haifische</h1><div id="yearControl" class="year-control"><label for="schoolYear">Schuljahr</label><select id="schoolYear" onchange="switchYear(this.value)"><option value="2026">2026/27</option><option value="2027">2027/28</option><option value="2028">2028/29</option><option value="2029">2029/30</option></select><small id="yearPeriod"></small></div></div><div style="text-align:right"><small id="status" role="status" aria-live="polite">Verbinde …</small><br><button id="retry" hidden onclick="retrySync()">Erneut versuchen</button><button id="draft" hidden onclick="download(JSON.stringify(db),'Haifische-ungespeichert.json','application/json')">Backup</button></div></header><main><nav id="nav"></nav><div id="view"></div></main><footer>Haifische · Gemeinsame Online-Version</footer><script>
+const $=id=>document.getElementById(id);let db={kids:[],trainers:[],marks:{},leaders:{},off:{},extra:[]};let page='Übersicht', selected='', mode='Tag',planFilter='all';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const id=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36);const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const date=s=>new Date(s+'T12:00:00');const fmt=s=>date(s).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+// Regular school calendar for Upper Austria, based on Oö. Schulzeitgesetz §§ 2–3.
+// School-specific/extra days are maintained by the trainers in Settings.
+const YEARS=[2026,2027,2028,2029];
+const dayAt=(y,m,d)=>new Date(y,m-1,d,12);
+function plus(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function nthWeekday(y,m,w,n){const d=dayAt(y,m,1);return plus(d,(w-d.getDay()+7)%7+7*(n-1))}
+function easter(y){
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;
+ return dayAt(y,month,day);
+}
+const yearLabel=y=>y+'/'+String(y+1).slice(-2);
+function normalStart(y){return nthWeekday(y,9,1,2)}
+function schoolCalendar(y){
+ const start=y===2026?dayAt(2027,1,8):normalStart(y);
+ // Main summer holidays start on the first Saturday on or after July 5.
+ const jul5=dayAt(y+1,7,5),end=plus(jul5,(6-jul5.getDay()+7)%7-1);
+ const es=easter(y+1),sem=nthWeekday(y+1,2,1,3);
+ const ranges=[
+  [dayAt(y,10,27),dayAt(y,10,31),'Herbstferien'],
+  [dayAt(y,12,24),dayAt(y+1,1,6),'Weihnachtsferien'],
+  [sem,plus(sem,5),'Semesterferien'],
+  [plus(es,-8),plus(es,1),'Osterferien'],
+  [plus(es,48),plus(es,50),'Pfingstferien']
+ ].map(([a,b,label])=>[iso(a),iso(b),label]);
+ const namedHolidays=[
+  [dayAt(y,10,26),'Nationalfeiertag'],[dayAt(y,11,1),'Allerheiligen'],[dayAt(y,11,2),'Allerseelen'],
+  [dayAt(y,12,8),'Mariä Empfängnis'],[dayAt(y,12,25),'Christtag'],[dayAt(y,12,26),'Stefanitag'],
+  [dayAt(y+1,1,1),'Neujahr'],[dayAt(y+1,1,6),'Heilige Drei Könige'],[dayAt(y+1,5,1),'Staatsfeiertag (Tag der Arbeit)'],
+  [dayAt(y+1,5,4),'Hl. Florian (Landespatron)'],[plus(es,1),'Ostermontag'],[plus(es,39),'Christi Himmelfahrt'],
+  [plus(es,50),'Pfingstmontag'],[plus(es,60),'Fronleichnam']
+ ];
+ const holidays=namedHolidays.map(([d])=>d);
+ const holidayNames=Object.fromEntries(namedHolidays.map(([d,label])=>[iso(d),label]));
+ const all=[],slots=[],fixedOff={};
+ for(let d=new Date(start);d<=end;d=plus(d,1)){
+  if(![1,5].includes(d.getDay()))continue;
+  const key=iso(d);slots.push(key);
+  const reason=holidayNames[key]||ranges.find(([a,b])=>key>=a&&key<=b)?.[2];
+  if(reason)fixedOff[key]=reason;else all.push(key);
+ }
+ // Possible bridge days; not automatically canceled, as local school decisions vary.
+ const bridgeDates=holidays.flatMap(d=>d.getDay()===4?[plus(d,1)]:d.getDay()===2?[plus(d,-1)]:[]);
+ bridgeDates.push(dayAt(y,12,23),dayAt(y+1,1,7));
+ const optional=[...new Set(bridgeDates.map(iso))].filter(d=>all.includes(d)).sort();
+ return {start:iso(start),end:iso(end),all,slots,fixedOff,optional};
+}
+const calendars=Object.fromEntries(YEARS.map(y=>[y,schoolCalendar(y)]));
+let schoolYear=[...YEARS].reverse().find(y=>new Date()>=normalStart(y))||2026;
+const calendar=()=>calendars[schoolYear];
+const slots=()=>calendar().slots;
+function closedReason(d){
+ if(!d)return '';
+ const cal=calendar();
+ if(cal.fixedOff[d])return cal.fixedOff[d];
+ const extra=db.extra.find(x=>x.date===d);
+ if(extra)return extra.reason?.trim()||'Training abgesagt';
+ if(db.off[d])return cal.optional.includes(d)?'Zwickeltag / Fenstertag':'Trainingsfrei';
+ return '';
+}
+function isTraining(d){return !!d&&calendar().all.includes(d)&&!closedReason(d)}
+const days=()=>calendar().all.filter(d=>isTraining(d));
+function weekNumber(d){
+ const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));
+ const yearStart=new Date(Date.UTC(x.getUTCFullYear(),0,1));
+ return Math.ceil(((x-yearStart)/86400000+1)/7);
+}
+function weekRows(){
+ const cal=calendar(),start=date(cal.start),monday=plus(start,-((start.getDay()+6)%7)),end=date(cal.end),rows=[];
+ for(let m=monday;m<=end;m=plus(m,7)){
+  const mo=iso(m),fr=iso(plus(m,4));
+  rows.push({week:weekNumber(m),mon:cal.slots.includes(mo)?mo:null,fri:cal.slots.includes(fr)?fr:null});
+ }
+ return rows;
+}
+
+function switchYear(value){const y=Number(value);if(!YEARS.includes(y)||busy||pending)return;schoolYear=y;selected='';render()}
+const monthName=d=>date(d+'-01').toLocaleDateString('de-AT',{month:'long',year:'numeric'});
+const shortMonth=d=>date(d+'-01').toLocaleDateString('de-AT',{month:'short',year:'2-digit'});
+function yearMonths(){const start=date(calendar().start),end=date(calendar().end),months=[];let d=dayAt(start.getFullYear(),start.getMonth()+1,1);while(d<=end){months.push(iso(d).slice(0,7));d=dayAt(d.getFullYear(),d.getMonth()+2,1)}return months}
+const sorted=a=>[...a].sort((a,b)=>a.name.localeCompare(b.name,'de'));const kidYear=k=>{const m=/^sy(202[6-9])_/.exec(k.id);return m?Number(m[1]):2026};const kidsFor=y=>sorted(db.kids.filter(k=>kidYear(k)===y));const kids=()=>kidsFor(schoolYear);const mark=(k,d)=>db.marks[k+'|'+d]||0;const stat=(ks,ds)=>{let a=0,b=0;ks.forEach(k=>ds.forEach(d=>{let m=mark(k.id,d);a+=m===1;b+=m===2}));return {a,b,n:a+b,p:a+b?Math.round(a/(a+b)*100):null}};const pct=s=>s.p===null?'–':s.p+' %';const weekday=(ds,w)=>ds.filter(d=>date(d).getDay()===w);
+const API='https://uncpiijzautbnaseaybi.supabase.co/rest/v1/haifische_data';
+const API_KEY='sb_publishable_ejpFwtyBDLND7dr6RwY7JQ_G0vFtM57';
+const clone=x=>JSON.parse(JSON.stringify(x));
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const dateKey=s=>typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(date(s).getTime());
+const personId=s=>typeof s==='string' && /^[a-zA-Z0-9_-]{1,120}$/.test(s) && !['__proto__','constructor','prototype'].includes(s);
+const record=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+function validData(x){
+ if(!record(x)||!Array.isArray(x.kids)||!Array.isArray(x.trainers)||!Array.isArray(x.extra)||!record(x.marks)||!record(x.leaders)||!record(x.off))return false;
+ for(const people of [x.kids,x.trainers]){
+  if(!people.every(p=>record(p)&&personId(p.id)&&typeof p.name==='string')||new Set(people.map(p=>p.id)).size!==people.length)return false;
+ }
+ if(!x.extra.every(e=>record(e)&&dateKey(e.date)&&typeof e.reason==='string')||new Set(x.extra.map(e=>e.date)).size!==x.extra.length)return false;
+ return Object.entries(x.marks).every(([k,v])=>{const parts=k.split('|');return parts.length===2&&personId(parts[0])&&dateKey(parts[1])&&[0,1,2].includes(v)})&&
+ Object.entries(x.leaders).every(([k,v])=>dateKey(k)&&(v===''||personId(v)))&&
+ Object.entries(x.off).every(([k,v])=>dateKey(k)&&typeof v==='boolean');
+}
+function clean(x){
+ if(!validData(x))throw Error('Ungültiges Datenformat');
+ return {kids:x.kids.map(({id,name})=>({id,name})),trainers:x.trainers.map(({id,name})=>({id,name})),marks:{...x.marks},leaders:{...x.leaders},off:{...x.off},extra:x.extra.map(({date,reason})=>({date,reason}))};
+}
+// Merge only locally changed entries, preserving changes made on other devices.
+function mergeMap(base,local,remote){
+ const result={...remote};
+ for(const k of new Set([...Object.keys(base),...Object.keys(local)])){
+  if(same(base[k],local[k])&&own(base,k)===own(local,k))continue;
+  if(own(local,k))result[k]=clone(local[k]);else delete result[k];
+ }
+ return result;
+}
+function mergeArray(base,local,remote,key){
+ const b=new Map(base.map(v=>[v[key],v])),l=new Map(local.map(v=>[v[key],v])),r=new Map(remote.map(v=>[v[key],v]));
+ for(const k of new Set([...b.keys(),...l.keys()])){
+  if(same(b.get(k),l.get(k)))continue;
+  if(l.has(k)){
+   // A concurrent deletion of an existing record wins over a rename.
+   if(!b.has(k)||r.has(k))r.set(k,clone(l.get(k)));
+  }else r.delete(k);
+ }
+ return [...r.values()];
+}
+function mergeData(base,local,remote){
+ const out={kids:mergeArray(base.kids,local.kids,remote.kids,'id'),trainers:mergeArray(base.trainers,local.trainers,remote.trainers,'id'),extra:mergeArray(base.extra,local.extra,remote.extra,'date'),marks:mergeMap(base.marks,local.marks,remote.marks),leaders:mergeMap(base.leaders,local.leaders,remote.leaders),off:mergeMap(base.off,local.off,remote.off)};
+ const k=new Set(out.kids.map(p=>p.id)),t=new Set(out.trainers.map(p=>p.id));
+ for(const key of Object.keys(out.marks))if(!k.has(key.split('|')[0]))delete out.marks[key];
+ for(const key of Object.keys(out.leaders))if(out.leaders[key]&&!t.has(out.leaders[key]))delete out.leaders[key];
+ return out;
+}
+let baseline=null,version=null,ready=false,busy=false,pending=null,reading=false,epoch=0;
+function status(message,retry=false){$('status').textContent=message;$('retry').hidden=!retry;$('draft').hidden=!pending}
+function lock(on){for(const id of ['view','nav','yearControl']){const el=$(id);el.inert=on;el.classList.toggle('sync-locked',on);el.querySelectorAll('button,input,select').forEach(e=>{if(on){if(!e.disabled){e.disabled=true;e.dataset.syncDisabled='1'}}else if(e.dataset.syncDisabled){e.disabled=false;delete e.dataset.syncDisabled}})}}
+function readRow(row){
+ if(!row||!Number.isSafeInteger(row.version)||row.version<0)throw Error('Datenbankversion ungültig');
+ return {data:clean(row.data),version:row.version};
+}
+async function request(method,query,body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const res=await fetch(API+'?id=eq.1&select=data,version'+query,{method,signal:ctrl.signal,cache:'no-store',headers:{apikey:API_KEY,Accept:'application/json',...(method==='PATCH'?{'Content-Type':'application/json',Prefer:'return=representation'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const rows=await res.json();
+  if(!Array.isArray(rows))throw Error('Unerwartete Antwort');
+  return rows;
+ }finally{clearTimeout(timer)}
+}
+async function latest(){const rows=await request('GET','');if(rows.length!==1)throw Error('Datenbankzeile fehlt oder Zugriff nicht erlaubt');return readRow(rows[0])}
+function isEditing(){
+ const el=document.activeElement;
+ if(el&&$('view').contains(el)&&['INPUT','SELECT','TEXTAREA'].includes(el.tagName))return true;
+ return [...$('view').querySelectorAll('input:not([type=checkbox]):not([type=file])')].some(x=>x.value.trim());
+}
+async function sync(){
+ if(busy||pending||reading||(ready&&isEditing()))return;
+ reading=true;const started=epoch;
+ try{
+  const row=await latest();
+  if(epoch!==started||busy||pending||(ready&&isEditing()))return;
+  if(!ready||row.version!==version||!same(row.data,baseline)){
+   db=clone(row.data);baseline=clone(row.data);version=row.version;ready=true;render();lock(false);
+  }else if(lastRenderedToday!==todayKey()){render()}
+  status('✓ Online synchronisiert');
+ }catch(e){if(epoch===started&&!pending){status('⚠ Keine Verbindung – erneut versuchen',true);if(!ready)lock(true)}console.warn('Sync:',e.message)}
+ finally{reading=false}
+}
+function save(replace=false){
+ if(!ready||busy||pending)return;
+ pending={base:clone(baseline),local:clean(db),replace,version};
+ epoch++;render();lock(true);commit();
+}
+async function commit(){
+ if(!pending||busy)return;
+ busy=true;status('Speichere online …');
+ try{
+  for(let attempt=0;attempt<6;attempt++){
+   const row=await latest();
+   if(pending.replace&&row.version!==pending.version){
+    if(same(row.data,pending.local)){db=clone(row.data);baseline=clone(row.data);version=row.version;pending=null;render();lock(false);status('✓ Online gespeichert');return}
+    if(!confirm('Andere Trainerinnen haben inzwischen Änderungen gespeichert. Backup trotzdem als neuen gemeinsamen Stand übernehmen?')){
+     db=clone(row.data);baseline=clone(row.data);version=row.version;pending=null;render();lock(false);status('✓ Online synchronisiert');return;
+    }
+    pending.version=row.version;
+   }
+   const next=pending.replace?pending.local:mergeData(pending.base,pending.local,row.data);
+   const result=await request('PATCH','&version=eq.'+row.version,{data:next,version:row.version+1,updated_at:new Date().toISOString()});
+   if(result.length===0)continue; // Another device saved first; retry against its version.
+   if(result.length!==1)throw Error('Unerwartete Antwort beim Speichern');
+   const saved=readRow(result[0]);
+   db=clone(saved.data);baseline=clone(saved.data);version=saved.version;pending=null;render();lock(false);status('✓ Online gespeichert');return;
+  }
+  throw Error('Zu viele gleichzeitige Änderungen');
+ }catch(e){status('⚠ Nicht gespeichert – erneut versuchen',true);console.warn('Save:',e.message)}
+ finally{busy=false}
+}
+function retrySync(){if(pending)commit();else sync()}
+window.addEventListener('beforeunload',event=>{if(pending){event.preventDefault();event.returnValue=''}});
+window.addEventListener('online',retrySync);
+window.addEventListener('focus',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>{if(!document.hidden)sync()},5000);
+function go(p){page=p;render()}function cycle(k,d){if(!isTraining(d))return;db.marks[k+'|'+d]=(mark(k,d)+1)%3;save()}function cell(k,d){if(!isTraining(d))return '<span class="closed-cell" aria-label="Kein Training – keine Erfassung">–</span>';let m=mark(k,d);return `<button class="mark s${m}" ${d?'':'disabled'} aria-label="${['Ungeprüft','Anwesend','Abwesend'][m]}" onclick="cycle('${k}','${d}')">${['–','✓','✕'][m]}</button>`}function tile(t,v){return `<div class="tile"><small>${t}</small><div class="big">${v}</div></div>`}function setTrainer(d,value){if(!isTraining(d))return;db.leaders[d]=value;save()}function trainer(d){if(!isTraining(d))return '<span class="closed-cell" aria-label="Kein Training – keine Einteilung">–</span>';return `<select aria-label="TrainerIn am ${fmt(d)}" onchange="setTrainer('${d}',this.value)"><option value="">Noch nicht eingeteilt</option>${sorted(db.trainers).map(t=>`<option value="${t.id}" ${db.leaders[d]===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`}
+function absencePct(t){return t.n?Math.round(t.b/t.n*100)+' %':'–'}
+function coveragePct(ks,ds){const possible=ks.length*ds.length;return possible?Math.round(stat(ks,ds).n/possible*100)+' %':'–'}
+function monthlyChart(ks,ds){
+ const months=yearMonths();const labels=months.map(shortMonth);
+ const key=i=>months[i];
+ function bar(t,cl,day,label){
+  return `<div class="chart-bar" aria-label="${day}, ${label}: ${t.n?pct(t):'Keine geprüften Einträge'}"><div class="chart-track"><div class="chart-fill ${cl}" style="width:${t.p??0}%"></div></div><span class="chart-value">${pct(t)}</span></div>`;
+ }
+ return `<section aria-label="Monatliche Anwesenheit"><h2>Anwesenheit im Jahresverlauf</h2><p class="chart-subtitle">Monatliche Anwesenheitsquote nach Trainingstag</p><div class="chart-legend"><span class="legend-item"><span class="swatch mon"></span>Montag</span><span class="legend-item"><span class="swatch fri"></span>Freitag</span></div><div class="chart-scale" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>${labels.map((label,i)=>{
+  const dates=ds.filter(d=>d.startsWith(key(i)));
+  return `<div class="chart-row"><div class="chart-month">${label}</div><div class="chart-bars">${bar(stat(ks,weekday(dates,1)),'mon','Montag',label)}${bar(stat(ks,weekday(dates,5)),'fri','Freitag',label)}</div></div>`;
+ }).join('')}<p class="metric-explainer">– bedeutet: keine geprüften Einträge. 0 % bedeutet: alle geprüften Einträge waren abwesend.</p></section>`;
+}
+
+function copyPreviousKids(){
+ if(!ready||busy||pending)return;
+ const previous=kidsFor(schoolYear-1),existing=new Set(kids().map(k=>k.name.trim().toLocaleLowerCase('de-AT')));
+ const added=previous.filter(k=>!existing.has(k.name.trim().toLocaleLowerCase('de-AT')));
+ if(!added.length){alert('Keine weiteren Kinder aus dem Vorjahr vorhanden.');return}
+ if(confirm(added.length+' Kinder aus dem Vorjahr in '+yearLabel(schoolYear)+' übernehmen? Anwesenheiten werden nicht kopiert.')){
+  added.forEach(k=>db.kids.push({id:'sy'+schoolYear+'_'+id(),name:k.name}));save();
+ }
+}
+
+function todayKey(){
+ const parts=new Intl.DateTimeFormat('de-AT',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const get=type=>parts.find(p=>p.type===type).value;
+ return get('year')+'-'+get('month')+'-'+get('day');
+}
+function dateClass(d,today=todayKey()){return closedReason(d)?'date-closed':!d?'date-future':d<today?'date-past':d===today?'date-today':'date-future'}
+function dateLabel(d){const state=dateClass(d);return state==='date-closed'?(d===todayKey()?'Heute · ':'')+'Kein Training':state==='date-today'?'Heute':state==='date-past'?'Vergangen':'Bevorstehend'}
+function dateLegend(){return `<div class="date-legend"><span><i class="date-past"></i>Vergangen</span><span><i class="date-today"></i>Heute</span><span><i class="date-future"></i>Bevorstehend</span><span><i class="date-closed"></i>Kein Training</span></div>`}
+function dateActionBar(){return `<div class="date-action-bar">${dateLegend()}<button class="jump-action noPrint" onclick="jumpCurrent()">Zum aktuellen Termin →</button></div>`}
+function focusDate(ds){return ds.find(d=>d>=todayKey())||ds.at(-1)||''}
+function jumpCurrent(){
+ const ds=slots(),d=focusDate(ds);
+ if(!d)return;
+ if(page==='Anwesenheit'&&mode==='Tag'){selected=d;render();return}
+ const el=$((page==='TrainerInnenplan'?'plan-':'table-')+d);
+ if(el)el.scrollIntoView({block:page==='TrainerInnenplan'?'center':'nearest',inline:'center',behavior:'smooth'});
+}
+let lastRenderedToday='';
+function trainerPlan(ds){
+ const assigned=ds.filter(d=>db.trainers.some(t=>t.id===db.leaders[d])).length;
+ const today=todayKey(),next=ds.find(d=>d>=today);
+ function planDay(d){
+  if(!d)return '<div class="week-day date-closed"><span class="week-outside">–</span></div>';
+  const closed=closedReason(d),state=dateClass(d,today);
+  return `<div id="plan-${d}" class="week-day ${state}${d===today?' calendar-today':''}"><strong class="week-date">${date(d).toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}</strong>${d===today?'<small class="week-today-label">Heute</small>':''}${closed?`<span class="week-closed-label">${esc(closed)}</span><small class="week-off-label">Kein Training</small>`:`${d===next&&d!==today?'<small class="plan-next">Nächstes Training</small>':''}${trainer(d)}`}</div>`;
+ }
+ return `<section class="plan-intro"><h2>TrainerInnenplan · ${yearLabel(schoolYear)}</h2><p class="muted">Eine verantwortliche TrainerIn pro Trainingstag. Ferien, Feiertage und abgesagte Termine bleiben sichtbar, können aber nicht bearbeitet werden.</p><div class="grid">${tile('Eingeteilte Termine',assigned+' / '+ds.length)}${tile('Noch offen',ds.length-assigned)}</div><div class="line noPrint plan-filters"><button onclick="print()">Drucken / PDF</button></div>${dateActionBar()}${db.trainers.length?'':'<p>Noch keine TrainerInnen eingetragen. <button onclick="go(\'Einstellungen\')">TrainerInnen hinzufügen</button></p>'}</section><section class="week-plan" aria-label="Wochenplan"><div class="week-grid week-head"><strong>KW</strong><strong>Montag</strong><strong>Freitag</strong></div>${weekRows().map(w=>`<div class="week-grid week-row"><div class="week-num">KW ${w.week}</div>${planDay(w.mon)}${planDay(w.fri)}</div>`).join('')}</section>`;
+}
+function render(){lastRenderedToday=todayKey();let cal=calendar();$('schoolYear').value=String(schoolYear);$('yearPeriod').textContent=fmt(cal.start)+' – '+fmt(cal.end);document.title='Haifische · '+yearLabel(schoolYear);let optional=cal.optional;let ds=days(),visibleDates=slots(),ks=kids(),s=stat(ks,ds),mo=stat(ks,weekday(ds,1)),fr=stat(ks,weekday(ds,5)),next=ds.find(d=>d>=todayKey());if(!visibleDates.includes(selected))selected=focusDate(visibleDates);$('nav').innerHTML=['Übersicht','Anwesenheit','TrainerInnenplan','Kinder','Statistiken','Einstellungen'].map(p=>`<button class="${page===p?'active':''}" onclick="go('${p}')">${p}</button>`).join('');let h='';if(page==='Übersicht'){let elapsed=ds.filter(d=>d<=todayKey());h=`<div class="overview-stack"><section class="child-count"><h2>Anzahl der Kinder</h2><span class="big">${ks.length}</span></section><section class="next-training"><h2>Nächstes Training</h2><p class="training-date">${next?fmt(next):'Keine weiteren Termine'}</p>${next?`<button class="primary" onclick="selected='${next}';mode='Tag';go('Anwesenheit')">Anwesenheit erfassen</button>`:''}</section><section><h2>Übersichtsstatistiken</h2><div class="metrics-grid">${tile('Ø Anwesenheit',pct(s))}${tile('Ø Abwesenheit',absencePct(s))}${tile('Geprüfte Einträge',coveragePct(ks,elapsed))}</div><p class="metric-explainer">An- und Abwesenheit: Anteil an allen geprüften Einträgen. Geprüfte Einträge: Anteil der erfassten Einträge bei allen planmäßigen Trainingsterminen bis heute.</p><h3 class="weekday-heading">Ø Anwesenheit nach Wochentag</h3><div class="weekday-grid">${tile('Montag',pct(mo))}${tile('Freitag',pct(fr))}</div></section>${monthlyChart(ks,ds)}</div>`}
+if(page==='Anwesenheit'){
+ h=`<section><div class="line noPrint"><button class="${mode==='Tag'?'active':''}" onclick="mode='Tag';render()">Trainingstag</button><button class="${mode==='Tabelle'?'active':''}" onclick="mode='Tabelle';render()">Jahrestabelle</button><button onclick="print()">Drucken / PDF</button></div>${dateActionBar()}<p class="muted">– Ungeprüft · ✓ Anwesend · ✕ Abwesend</p>`;
+ if(mode==='Tag'){
+  const reason=closedReason(selected);
+  h+=`<div class="attendance-day ${dateClass(selected)}${selected===todayKey()?' calendar-today':''}"><div class="line"><button onclick="step(-1)">‹</button><select aria-label="Trainingstag" onchange="selected=this.value;render()">${visibleDates.map(d=>`<option class="${dateClass(d)}" value="${d}" ${d===selected?'selected':''}>${fmt(d)}${closedReason(d)?' · '+esc(closedReason(d)):dateClass(d)==='date-today'?' · Heute':dateClass(d)==='date-past'?' · Vergangen':''}</option>`).join('')}</select><button onclick="step(1)">›</button></div>${selected?`<span class="day-state">${dateLabel(selected)}</span>`:''}${reason?`<div class="closed-notice"><strong>${esc(reason)}</strong><p>An diesem Tag findet kein Training statt. Die Anwesenheitserfassung ist gesperrt.</p></div>`:`<div class="line">${selected?trainer(selected):''}<button class="noPrint" onclick="bulk()" ${isTraining(selected)?'':'disabled'}>Alle anwesend</button></div>`}${ks.map(k=>`<div class="line"><strong>${esc(k.name)}</strong>${cell(k.id,selected)}</div>`).join('')}</div>`;
+ }else{
+  h+=`<div class="scroll"><table class="attendance-table"><thead><tr><th>Kind</th>${visibleDates.map(d=>`<th id="table-${d}" class="${dateClass(d)}${d===todayKey()?' calendar-today':''}" title="${esc(closedReason(d)||dateLabel(d))}">${date(d).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit'})}${d===todayKey()?'<span class="table-today">Heute</span>':''}${closedReason(d)?`<span class="table-closed-label">${esc(closedReason(d))}</span>`:''}</th>`).join('')}</tr></thead><tbody><tr><td>TrainerIn</td>${visibleDates.map(d=>`<td class="${dateClass(d)}">${trainer(d)}</td>`).join('')}</tr>${ks.map(k=>`<tr><td>${esc(k.name)}</td>${visibleDates.map(d=>`<td class="${dateClass(d)}">${cell(k.id,d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ }
+ h+=ks.length?'':'<p>Noch keine Kinder. <button onclick="go(\'Kinder\')">Kinder hinzufügen</button></p>';h+='</section>';
+}
+if(page==='TrainerInnenplan')h=trainerPlan(ds);if(page==='Kinder')h=manage('kids','Kinder','Name des Kindes')+(schoolYear>2026&&kidsFor(schoolYear-1).length?'<section><h2>Kinder aus dem Vorjahr übernehmen</h2><p class="muted">Kopiert nur die Namen, keine Anwesenheitsdaten.</p><button class="primary" onclick="copyPreviousKids()">Kinder übernehmen</button></section>':'');if(page==='Statistiken'){h=`<section><h2>Statistiken pro Kind</h2><p class="muted">Quoten basieren ausschließlich auf geprüften Einträgen. Hinweise ab mindestens vier geprüften Terminen je Wochentag und 40 Prozentpunkten Unterschied.</p>${ks.map(k=>{let t=stat([k],ds),m=stat([k],weekday(ds,1)),f=stat([k],weekday(ds,5));return `<section><h3>${esc(k.name)} · ${pct(t)}</h3><p>${t.a} anwesend · ${t.b} abwesend · ${t.n} geprüft</p><div class="grid">${tile('Montag',pct(m))}${tile('Freitag',pct(f))}</div><p>Mo: ${m.a} ✓ / ${m.b} ✕ · Fr: ${f.a} ✓ / ${f.b} ✕</p>${m.n>=4&&f.n>=4&&Math.abs(m.p-f.p)>=40?`<p class="warn">⚑ Auffällig: ${m.p<f.p?'montags':'freitags'} deutlich seltener anwesend.</p>`:''}</section>`}).join('')||'Noch keine Kinder.'}<button onclick="print()">Übersicht als PDF / drucken</button></section>`}if(page==='Einstellungen'){h=manage('trainers','TrainerInnen','Name der TrainerIn')+`<section><h2>Trainingsfreie Tage</h2><p class="muted">Reguläre Ferien, Feiertage und der Landespatron sind berücksichtigt. Schulautonome Tage und zukünftige Änderungen bitte mit eurem konkreten Schulkalender abgleichen.</p><h3>Mögliche freie Tage (Fenstertage)</h3><p class="muted">Entscheidet hier, ob das jeweilige Training stattfindet. Wenn ihr „Kein Training“ auswählt, bleibt der Termin im Plan grau sichtbar und ist gesperrt. Er zählt nicht in den Statistiken. Bisherige Einträge bleiben gespeichert und werden wieder angezeigt, wenn ihr den Termin reaktiviert.</p>${optional.map(d=>`<div class="off-option ${dateClass(d)}"><strong>${fmt(d)}<span class="off-state">${db.off[d]?'Kein Training geplant':db.extra.some(x=>x.date===d)?'Als zusätzlicher freier Tag eingetragen':'Training ist eingeplant'}</span></strong><select aria-label="Training am ${fmt(d)}" onchange="setOptionalDay('${d}',this.value)"><option value="on" ${!db.off[d]&&!db.extra.some(x=>x.date===d)?'selected':''}>Training findet statt</option><option value="off" ${db.off[d]||db.extra.some(x=>x.date===d)?'selected':''}>Kein Training</option></select></div>`).join('')}<div class="off-add"><h3>Zusätzlichen freien Tag eintragen</h3><p class="muted">Wählt einen Trainingstag (Montag oder Freitag), an dem kein Training stattfindet.</p><div class="off-fields"><label>Datum<input type="date" id="offdate" min="${cal.start}" max="${cal.end}"></label><label>Grund (optional)<input id="reason" placeholder="z. B. Veranstaltung"></label><button class="primary" onclick="addOff()">Training absagen</button></div><h3 class="weekday-heading">Zusätzlich abgesagte Termine</h3>${db.extra.map((x,i)=>x.date>=cal.start&&x.date<=cal.end?`<div class="off-option ${dateClass(x.date)}"><strong>${fmt(x.date)} ${esc(x.reason)}<span class="off-state">Kein Training geplant</span></strong><button onclick="db.extra.splice(${i},1);save()">Absage aufheben</button></div>`:'').join('')||'<p class="muted">Keine zusätzlichen freien Tage eingetragen.</p>'}</div></section><section><h2>Daten & Export</h2><div class="line"><button onclick="csv()">CSV exportieren</button><button onclick="download(JSON.stringify(db),'Haifische-Backup.json','application/json')">Backup aller Schuljahre speichern</button><label>Backup laden <input type="file" accept=".json" onchange="restore(this)"></label></div><p class="muted">Backups enthalten alle Schuljahre. Gemeinsame Online-Speicherung. Änderungen werden automatisch abgeglichen. Der Zugriff ist ohne Anmeldung öffentlich: bitte nur anonymisierte Kürzel verwenden. Backups vertraulich behandeln.</p></section>`}$('view').innerHTML=h}function step(n){let ds=slots();selected=ds[Math.max(0,Math.min(ds.length-1,ds.indexOf(selected)+n))];render()}function bulk(){if(isTraining(selected)&&confirm('Alle Kinder für diesen Termin als anwesend markieren?')){kids().forEach(k=>db.marks[k.id+'|'+selected]=1);save()}}function manage(type,title,placeholder){return `<section><h2>${title} verwalten</h2><div class="line"><input id="newname" placeholder="${placeholder}" onkeydown="if(event.key==='Enter')add('${type}')"><button class="primary" onclick="add('${type}')">Hinzufügen</button></div>${(type==='kids'?kids():sorted(db[type])).map(k=>`<div class="line"><strong>${esc(k.name)}</strong><button onclick="rename('${type}','${k.id}')">Bearbeiten</button><button onclick="remove('${type}','${k.id}')">Löschen</button></div>`).join('')||'<p class="muted">Noch keine Einträge.</p>'}</section>`}function add(t){let n=$('newname').value.trim();if(n){db[t].push({id:t==='kids'?'sy'+schoolYear+'_'+id():id(),name:n});save()}}function rename(t,i){let k=db[t].find(x=>x.id===i),n=prompt('Neuer Name',k.name);if(n?.trim()){k.name=n.trim();save()}}function remove(t,i){if(confirm('Eintrag wirklich löschen?')){db[t]=db[t].filter(x=>x.id!==i);if(t==='kids')Object.keys(db.marks).filter(k=>k.startsWith(i+'|')).forEach(k=>delete db.marks[k]);else Object.keys(db.leaders).filter(k=>db.leaders[k]===i).forEach(k=>delete db.leaders[k]);save()}}function setOptionalDay(d,value){db.off[d]=value==='off';db.extra=db.extra.filter(x=>x.date!==d);save()}function addOff(){let d=$('offdate').value;if(calendar().optional.includes(d)){alert('Bitte diesen Fenstertag oben direkt auf „Kein Training“ stellen.');return}if(days().includes(d)&&!db.extra.some(x=>x.date===d)){db.extra.push({date:d,reason:$('reason').value});save()}else alert('Bitte einen aktuell geplanten Trainingstag (Montag oder Freitag) wählen.')}function download(data,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function csv(){let q=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';let rows=[['Kind','Datum','Wochentag','TrainerIn','Anwesenheit']];kids().forEach(k=>days().forEach(d=>rows.push([k.name,d,date(d).getDay()===1?'Montag':'Freitag',db.trainers.find(t=>t.id===db.leaders[d])?.name||'', ['Ungeprüft','Anwesend','Abwesend'][mark(k.id,d)]])));download('\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'Haifische-Anwesenheit-'+schoolYear+'-'+(schoolYear+1)+'.csv','text/csv;charset=utf-8')}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!validData(x))throw Error();if(confirm('Gemeinsame Daten auf allen Geräten durch dieses Backup ersetzen?')){if(!ready||busy||pending)return;db=clean(x);save(true)}}catch(e){alert('Ungültiges Backup.')}}render();lock(true);sync();</script></body></html>
